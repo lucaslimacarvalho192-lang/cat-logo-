@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Criação de Sites | Sua presença online levada a outro nível</title>
+<meta name="description" content="Sites modernos, rápidos e personalizados para fazer seu negócio crescer. Escolha seu plano e envie seu pedido pelo WhatsApp.">
+<meta name="claude:search" content="Site institucional de uma agência de criação de sites, com página inicial, três planos de preços, formulário de pedido que envia os dados de contato para o WhatsApp, galeria ilustrada de modelos, perguntas frequentes e rodapé. Visual preto e dourado.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0b0c;
+    --bg-2: #121214;
+    --surface: #17171a;
+    --line: rgba(214, 178, 94, 0.18);
+    --text: #efe9dc;
+    --muted: #a7a197;
+    --gold: #d4af6a;
+    --gold-hi: #f3e2a9;
+    --gold-lo: #8a6a24;
+    --gold-grad: linear-gradient(135deg, #f3e2a9 0%, #d4af6a 45%, #8a6a24 100%);
+    --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+    --sans: "Manrope", "Segoe UI", Roboto, Arial, sans-serif;
+    --radius: 14px;
+    --wrap: min(1120px, 92vw);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--sans); font-size: 16px; line-height: 1.6;
+    padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  body.locked { overflow: hidden; }
+  img, svg { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; border-radius: 6px; }
+  [hidden] { display: none !important; }
+  .wrap { width: var(--wrap); margin-inline: auto; }
+
+  /* Cabeçalho */
+  header.top {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    padding-top: env(safe-area-inset-top, 0px);
+    background: rgba(11, 11, 12, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent; transition: border-color .4s ease;
+  }
+  header.top.scrolled { border-bottom-color: var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .brand { font-family: var(--serif); font-size: 1.45rem; font-weight: 600; letter-spacing: .02em; }
+  .brand span { color: var(--gold); }
+  .menu { display: flex; gap: 28px; font-size: .92rem; color: var(--muted); }
+  .menu a { transition: color .25s ease; }
+  .menu a:hover { color: var(--gold-hi); }
+  .nav-toggle {
+    display: none; background: none; border: 1px solid var(--line); border-radius: 10px;
+    width: 44px; height: 44px; cursor: pointer; align-items: center; justify-content: center;
+  }
+  .nav-toggle svg { stroke: var(--gold); }
+
+  /* Botões */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 48px; padding: 0 26px; border-radius: 999px; border: 1px solid var(--line);
+    background: transparent; cursor: pointer; font-weight: 600; font-size: .95rem; letter-spacing: .01em;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .btn:hover { transform: translateY(-2px); border-color: var(--gold); }
+  .btn-gold { background: var(--gold-grad); color: #1a1408; border-color: transparent; }
+  .btn-gold:hover { box-shadow: 0 10px 30px -10px rgba(212, 175, 106, .55); border-color: transparent; }
+  .btn-block { width: 100%; }
+
+  /* Início */
+  .hero {
+    position: relative; min-height: 100svh; display: grid; align-items: center;
+    padding: 130px 0 80px; overflow: hidden;
+    background:
+      radial-gradient(900px 500px at 78% 30%, rgba(212, 175, 106, .16), transparent 60%),
+      radial-gradient(700px 400px at 10% 90%, rgba(212, 175, 106, .08), transparent 60%),
+      linear-gradient(180deg, #0b0b0c 0%, #101012 100%);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+  .eyebrow { font-size: .8rem; letter-spacing: .32em; text-transform: uppercase; color: var(--gold); margin: 0 0 22px; }
+  h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.04; margin: 0 0 22px; letter-spacing: -.01em; }
+  h1 em { font-style: italic; font-weight: 400; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 1.12rem; color: var(--muted); max-width: 46ch; margin: 0 0 36px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
+  .hero-points { display: flex; flex-wrap: wrap; gap: 22px; margin: 44px 0 0; padding: 0; font-size: .9rem; color: var(--muted); }
+  .hero-points li { list-style: none; display: flex; align-items: center; gap: 8px; }
+
+  .mockup { position: relative; width: 100%; max-width: 560px; justify-self: center; }
+  .laptop-screen {
+    aspect-ratio: 16 / 10; border-radius: 14px 14px 6px 6px; padding: 10px;
+    background: linear-gradient(160deg, #2a2a2e, #0d0d0f); border: 1px solid #333;
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8), 0 0 0 1px rgba(212, 175, 106, .08);
+  }
+  .screen { width: 100%; height: 100%; border-radius: 6px; overflow: hidden; position: relative; background: linear-gradient(180deg, #0f0f11, #1b1a18); }
+  .screen-nav { display: flex; gap: 14px; padding: 10px 14px; font-size: 9px; color: #8b8478; border-bottom: 1px solid rgba(212,175,106,.12); }
+  .screen-nav b { color: var(--gold-hi); font-weight: 600; margin-right: auto; font-family: var(--serif); font-size: 12px; }
+  .screen-body { position: absolute; inset: 42px 0 0; padding: 18px 16px; }
+  .screen-body h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(14px, 2.4vw, 22px); line-height: 1.1; margin: 0 0 8px; }
+  .screen-body p { font-size: clamp(7px, 1vw, 9px); color: #9b9385; margin: 0 0 12px; max-width: 26ch; }
+  .screen-btn { display: inline-block; font-size: clamp(7px, 1vw, 9px); padding: 5px 12px; border-radius: 99px; background: var(--gold-grad); color: #1a1408; font-weight: 700; }
+  .skyline {
+    position: absolute; right: 0; bottom: 0; width: 56%; height: 70%;
+    background: linear-gradient(to top, rgba(0,0,0,.9), transparent 55%), repeating-linear-gradient(90deg, #2c2a25 0 18px, #3d3a32 18px 26px, #222 26px 34px);
+    opacity: .9; clip-path: polygon(0 40%, 12% 22%, 22% 30%, 35% 8%, 50% 26%, 62% 14%, 78% 34%, 90% 18%, 100% 28%, 100% 100%, 0 100%);
+  }
+  .laptop-base { height: 14px; margin: 0 auto; width: 112%; margin-left: -6%; border-radius: 0 0 18px 18px; background: linear-gradient(180deg, #c9cbd0, #7d8088); }
+  .phone { position: absolute; right: -4%; bottom: -10%; width: 26%; aspect-ratio: 9 / 19; border-radius: 22px; padding: 6px; background: #151517; border: 1px solid #3a3a3e; box-shadow: 0 30px 60px -20px rgba(0,0,0,.9); }
+  .phone-screen { width: 100%; height: 100%; border-radius: 16px; background: linear-gradient(180deg, #0f0f11, #1d1b17); padding: 14px 10px; }
+  .phone-screen h4 { font-family: var(--serif); font-weight: 500; font-size: 13px; margin: 6px 0 0; line-height: 1.1; }
+  .phone-screen span { display: block; height: 6px; width: 42%; border-radius: 4px; background: var(--gold); opacity: .8; margin-top: 12px; }
+
+  /* Seções */
+  section.block { padding: 110px 0; position: relative; }
+  .section-head { max-width: 640px; margin-bottom: 56px; }
+  .section-head h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.1; margin: 0 0 16px; }
+  .section-head p { color: var(--muted); margin: 0; }
+  .rule { height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: .5; }
+
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: linear-gradient(180deg, var(--surface), var(--bg-2)); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px 28px; transition: border-color .35s ease, transform .35s ease; }
+  .card:hover { border-color: rgba(212, 175, 106, .5); transform: translateY(-3px); }
+  .icon { width: 44px; height: 44px; stroke: var(--gold); fill: none; stroke-width: 1.5; margin-bottom: 20px; }
+  .card h3 { font-family: var(--serif); font-weight: 600; font-size: 1.45rem; margin: 0 0 10px; }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+  .why { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .why-list { display: grid; gap: 26px; margin: 0; padding: 0; list-style: none; }
+  .why-list li { padding-left: 24px; border-left: 1px solid var(--line); }
+  .why-list strong { display: block; font-family: var(--serif); font-size: 1.35rem; font-weight: 600; margin-bottom: 4px; }
+  .why-list span { color: var(--muted); font-size: .95rem; }
+
+  /* Planos */
+  .plans-bg { background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%); }
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+  .plan { position: relative; display: flex; flex-direction: column; background: linear-gradient(180deg, #19191c, #0f0f11); border: 1px solid var(--line); border-radius: 18px; padding: 40px 32px 32px; transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease; }
+  .plan:hover { transform: translateY(-4px); border-color: rgba(212,175,106,.55); }
+  .plan.featured { border-color: rgba(212, 175, 106, .6); box-shadow: 0 30px 70px -30px rgba(212, 175, 106, .25); }
+  .badge { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--gold-grad); color: #1a1408; font-size: .75rem; font-weight: 700; padding: 5px 14px; border-radius: 99px; white-space: nowrap; }
+  .plan h3 { font-family: var(--serif); font-weight: 600; font-size: 1.6rem; margin: 0 0 6px; }
+  .plan .desc { color: var(--muted); font-size: .93rem; margin: 0 0 24px; min-height: 2.9em; }
+  .price { font-family: var(--serif); font-size: 3.4rem; font-weight: 500; line-height: 1; margin: 0 0 6px; }
+  .price small { font-family: var(--sans); font-size: .9rem; color: var(--muted); margin-right: 6px; font-weight: 500; }
+  .price-note { color: var(--muted); font-size: .85rem; margin: 0 0 26px; }
+  .divider { height: 1px; background: var(--line); margin-bottom: 24px; }
+  .features { list-style: none; padding: 0; margin: 0 0 32px; display: grid; gap: 12px; flex: 1; }
+  .features li { display: flex; gap: 12px; font-size: .95rem; }
+  .features li::before { content: ""; flex: 0 0 auto; width: 16px; height: 16px; margin-top: 4px; border-radius: 50%; background: var(--gold-grad); -webkit-mask: radial-gradient(circle, #000 40%, transparent 42%); mask: radial-gradient(circle, #000 40%, transparent 42%); }
+  .plans-note { text-align: center; color: var(--muted); font-size: .9rem; margin-top: 36px; }
+
+  /* Galeria */
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .tile { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #0e0e10; transition: border-color .35s ease, transform .35s ease; }
+  .tile:hover { border-color: rgba(212,175,106,.5); transform: translateY(-3px); }
+  .tile-art { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #111; }
+  .tile-art > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tile-info { padding: 18px 20px 22px; }
+  .tile-info h3 { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; margin: 0 0 4px; }
+  .tile-info p { margin: 0; color: var(--muted); font-size: .9rem; }
+  .gallery-note { color: var(--muted); font-size: .88rem; margin-top: 24px; }
+
+  /* Sobre */
+  .about { text-align: center; }
+  .about h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.12; max-width: 20ch; margin: 0 auto 26px; }
+  .about p { color: var(--muted); max-width: 62ch; margin: 0 auto; font-size: 1.05rem; }
+  .about .orn { width: 1px; height: 64px; margin: 0 auto 34px; background: linear-gradient(var(--gold), transparent); }
+
+  /* FAQ */
+  .faq { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
+  details { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 0 22px; transition: border-color .3s ease; }
+  details[open] { border-color: rgba(212,175,106,.5); }
+  summary { list-style: none; cursor: pointer; min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-weight: 600; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--gold); font-size: 1.5rem; line-height: 1; transition: transform .3s ease; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { margin: 0 0 22px; color: var(--muted); font-size: .95rem; }
+
+  /* Janela de pedido */
+  .co { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; }
+  .co-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, .75); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .co-panel {
+    position: relative; width: min(640px, 100%); max-height: calc(100svh - 32px); overflow-y: auto; overscroll-behavior: contain;
+    background: linear-gradient(180deg, #17171a, #0d0d0f); border: 1px solid rgba(212,175,106,.35); border-radius: 20px;
+    padding: 30px 30px 26px; box-shadow: 0 40px 100px -20px rgba(0,0,0,.9);
+    animation: pop .35s cubic-bezier(.2,.7,.2,1) both;
+  }
+  @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }
+  .co-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 22px; }
+  .co-kicker { margin: 0 0 4px; font-size: .78rem; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+  .co-head h2 { font-family: var(--serif); font-weight: 500; font-size: 2.1rem; line-height: 1.1; margin: 0; }
+  .co-x { background: none; border: 1px solid var(--line); border-radius: 50%; width: 44px; height: 44px; cursor: pointer; display: grid; place-items: center; flex: 0 0 auto; font-size: 1.4rem; line-height: 1; color: var(--gold); transition: border-color .25s ease; }
+  .co-x:hover { border-color: var(--gold); }
+  .co-intro { color: var(--muted); font-size: .95rem; margin: -8px 0 22px; }
+
+  .field { display: flex; flex-direction: column; gap: 7px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-size: .85rem; color: var(--muted); }
+  .field label .req { color: var(--gold); }
+  .field input, .field select, .field textarea { background: #0b0b0c; border: 1px solid #2c2b28; border-radius: 10px; padding: 12px 14px; min-height: 48px; width: 100%; transition: border-color .25s ease, box-shadow .25s ease; }
+  .field select { appearance: auto; }
+  .field textarea { min-height: 96px; resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,175,106,.15); }
+  .field.invalid input, .field.invalid select, .field.invalid textarea { border-color: #c0553f; }
+  .field .err { font-size: .8rem; color: #e07a62; display: none; }
+  .field.invalid .err { display: block; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+  .co-foot { margin-top: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .co-foot small { color: var(--muted); text-align: center; font-size: .82rem; line-height: 1.5; }
+
+  /* Rodapé */
+  footer { border-top: 1px solid var(--line); padding: 70px 0 36px; background: #08080a; }
+  .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
+  .foot-grid h4 { font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0 0 16px; font-weight: 600; }
+  .foot-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; color: var(--muted); font-size: .93rem; }
+  .foot-grid a { transition: color .25s ease; }
+  .foot-grid a:hover { color: var(--gold-hi); }
+  .foot-brand p { color: var(--muted); font-size: .93rem; max-width: 34ch; margin: 14px 0 0; }
+  .copy { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); color: #6f6a62; font-size: .82rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  .wa-float { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 60; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--gold-grad); box-shadow: 0 14px 34px -8px rgba(212,175,106,.6); transition: transform .3s ease; }
+  .wa-float:hover { transform: scale(1.06); }
+  .wa-float svg { width: 30px; height: 30px; fill: #1a1408; }
+
+  .toast { position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 20px); opacity: 0; background: #17171a; border: 1px solid var(--line); padding: 14px 20px; border-radius: 12px; font-size: .92rem; z-index: 90; transition: opacity .35s ease, transform .35s ease; pointer-events: none; max-width: 92vw; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* Responsivo */
+  @media (max-width: 960px) {
+    .hero-grid, .why { grid-template-columns: 1fr; gap: 56px; }
+    .mockup { max-width: 620px; }
+    .services, .plans, .gallery { grid-template-columns: 1fr 1fr; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 700px) {
+    section.block { padding: 84px 0; }
+    .menu { position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; gap: 0; background: rgba(11,11,12,.97); border-bottom: 1px solid var(--line); padding: 8px 0; display: none; }
+    .menu.open { display: flex; }
+    .menu a { padding: 14px 4vw; min-height: 48px; display: flex; align-items: center; }
+    .nav-toggle { display: inline-flex; }
+    .services, .plans, .gallery { grid-template-columns: 1fr; }
+    .plan .desc { min-height: 0; }
+    .hero { padding-top: 120px; }
+    .phone { display: none; }
+    .hero-points { gap: 14px; }
+    .co { padding: 0; place-items: end center; }
+    .co-panel { width: 100%; max-height: 92svh; border-radius: 20px 20px 0 0; padding: 24px 18px calc(22px + env(safe-area-inset-bottom, 0px)); }
+    .co-head h2 { font-size: 1.75rem; }
+    .grid2 { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Movimento */
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .hero .hero-text > * { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+  .hero .hero-text > *:nth-child(2) { animation-delay: .08s; }
+  .hero .hero-text > *:nth-child(3) { animation-delay: .16s; }
+  .hero .hero-text > *:nth-child(4) { animation-delay: .24s; }
+  .hero .mockup { animation: rise 1.2s .2s cubic-bezier(.2,.7,.2,1) both; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap nav">
+    <a href="#inicio" class="brand" aria-label="Criação de Sites, início">Criação de <span>Sites</span></a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#planos">Planos</a>
+      <a href="#projetos">Modelos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#faq">Dúvidas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button class="nav-toggle" id="toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">Agência de desenvolvimento digital</p>
+        <h1>Transformamos suas ideias em <em>sites profissionais.</em></h1>
+        <p class="lead">Tenha uma presença digital elegante, conquiste mais clientes e destaque seu negócio na internet.</p>
+        <div class="cta-row">
+          <a href="#planos" class="btn btn-gold">Conheça nossos planos</a>
+          <button class="btn" type="button" data-plan="profissional">Solicitar meu site</button>
+        </div>
+        <ul class="hero-points" aria-label="Diferenciais">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d4af6a" stroke-width="1.5"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Entrega rápida</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d4af6a" stroke-width="1.5"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Site seguro</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d4af6a" stroke-width="1.5"><path d="M4 13a8 8 0 0 1 16 0v4a2 2 0 0 1-2 2h-2v-6h4M4 13v4a2 2 0 0 0 2 2h2v-6H4"/></svg>Suporte especializado</li>
+        </ul>
+      </div>
+
+      <div class="mockup" aria-hidden="true">
+        <div class="laptop-screen">
+          <div class="screen">
+            <div class="screen-nav"><b>Sua Marca</b><span>Início</span><span>Sobre</span><span>Serviços</span><span>Contato</span></div>
+            <div class="screen-body">
+              <h3>Seu negócio<br>no próximo nível</h3>
+              <p>Conquiste mais clientes e expanda seus resultados com um site feito para você.</p>
+              <span class="screen-btn">Conheça agora</span>
+            </div>
+            <div class="skyline"></div>
+          </div>
+        </div>
+        <div class="laptop-base"></div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="skyline" style="position:relative;width:100%;height:46px;margin-top:4px;opacity:.6"></div>
+            <h4>Seu negócio no próximo nível</h4>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rule" aria-hidden="true"></div>
+
+  <section class="block" id="servicos">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Apresentação completa dos seus serviços</h2>
+        <p>Do primeiro contato à publicação, cuidamos de cada etapa para que seu site comunique com clareza o que você oferece.</p>
+      </div>
+      <div class="services">
+        <article class="card">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <h3>Sites institucionais</h3>
+          <p>Páginas que apresentam sua empresa, sua história e seus diferenciais com elegância e credibilidade.</p>
+        </article>
+        <article class="card">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9 5 4h14l2 5M3 9h18M3 9v11h18V9M9 20v-6h6v6"/></svg>
+          <h3>Sites para lojas e restaurantes</h3>
+          <p>Vitrines e cardápios digitais pensados para atrair clientes, facilitar contatos e gerar pedidos.</p>
+        </article>
+        <article class="card">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8 9.6 8z"/></svg>
+          <h3>Landing pages comerciais</h3>
+          <p>Páginas focadas em uma oferta, com chamadas claras e formulário, para transformar visitantes em contatos.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:20px">
+    <div class="wrap why">
+      <div class="section-head" style="margin-bottom:0">
+        <h2>Por que contratar nossos serviços</h2>
+        <p>Um site bem construído trabalha por você todos os dias. Ele responde dúvidas, mostra seu valor e leva o cliente até a conversa.</p>
+      </div>
+      <ul class="why-list">
+        <li><strong>Design sob medida</strong><span>Nada de modelos genéricos. Cada projeto ganha identidade visual própria, alinhada ao seu negócio.</span></li>
+        <li><strong>Funciona em qualquer tela</strong><span>Layout adaptado para celulares, tablets e computadores, com navegação simples em todos eles.</span></li>
+        <li><strong>Pedido direto pelo WhatsApp</strong><span>Seu cliente preenche os dados de contato e a solicitação chega organizada no seu WhatsApp.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block plans-bg" id="planos">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Escolha o plano ideal para o seu momento</h2>
+        <p>Compare os benefícios de cada plano, escolha o que faz sentido para você e envie seu pedido em poucos minutos.</p>
+      </div>
+
+      <div class="plans">
+        <article class="plan">
+          <h3>Plano Essencial</h3>
+          <p class="desc">Ideal para quem está começando.</p>
+          <p class="price">Grátis</p>
+          <p class="price-note">Sem custo para começar</p>
+          <div class="divider"></div>
+          <ul class="features">
+            <li>Site moderno e responsivo</li>
+            <li>Apresentação do negócio</li>
+            <li>Informações comerciais</li>
+            <li>Design profissional</li>
+            <li>Estrutura básica do site</li>
+          </ul>
+          <button class="btn btn-block" type="button" data-plan="essencial">Escolher plano gratuito</button>
+        </article>
+
+        <article class="plan featured">
+          <span class="badge">Mais escolhido</span>
+          <h3>Plano Profissional</h3>
+          <p class="desc">Ideal para empresas que desejam crescer.</p>
+          <p class="price"><small>R$</small>129,00</p>
+          <p class="price-note">Pagamento único</p>
+          <div class="divider"></div>
+          <ul class="features">
+            <li>Tudo do plano Essencial</li>
+            <li>Páginas personalizadas</li>
+            <li>Formulário de contato</li>
+            <li>Design personalizado</li>
+            <li>Botão de WhatsApp</li>
+            <li>SEO básico</li>
+          </ul>
+          <button class="btn btn-gold btn-block" type="button" data-plan="profissional">Contratar plano profissional</button>
+        </article>
+
+        <article class="plan">
+          <h3>Plano Corporativo</h3>
+          <p class="desc">Ideal para empresas que desejam uma presença digital completa.</p>
+          <p class="price"><small>R$</small>399,00</p>
+          <p class="price-note">Pagamento único</p>
+          <div class="divider"></div>
+          <ul class="features">
+            <li>Tudo do plano Profissional</li>
+            <li>Loja virtual</li>
+            <li>Integrações avançadas</li>
+            <li>Integração com redes sociais</li>
+            <li>Área de membros</li>
+            <li>Recursos personalizados</li>
+            <li>Atendimento prioritário</li>
+          </ul>
+          <button class="btn btn-block" type="button" data-plan="corporativo">Contratar plano corporativo</button>
+        </article>
+      </div>
+      <p class="plans-note">Os valores e recursos podem ser ajustados conforme a complexidade do seu projeto.</p>
+    </div>
+  </section>
+
+  <section class="block" id="projetos" style="background:var(--bg-2)">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Projetos e modelos</h2>
+        <p>Exemplos visuais de estilos que podemos criar para o seu negócio.</p>
+      </div>
+      <div class="gallery">
+
+        <article class="tile">
+          <div class="tile-art">
+            <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="l1bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b251c"/><stop offset="1" stop-color="#0c0b09"/></linearGradient>
+                <linearGradient id="l1g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e2a9"/><stop offset="1" stop-color="#8a6a24"/></linearGradient>
+                <radialGradient id="l1glow" cx=".5" cy=".3" r=".6"><stop offset="0" stop-color="#d4af6a" stop-opacity=".35"/><stop offset="1" stop-color="#d4af6a" stop-opacity="0"/></radialGradient>
+              </defs>
+              <rect width="400" height="250" fill="url(#l1bg)"/>
+              <rect width="400" height="250" fill="url(#l1glow)"/>
+              <rect x="0" y="182" width="400" height="68" fill="#15130f"/>
+              <rect x="30" y="90" width="340" height="5" rx="2" fill="#4a4136"/>
+              <rect x="30" y="170" width="340" height="5" rx="2" fill="#4a4136"/>
+              <rect x="52" y="48" width="58" height="42" rx="6" fill="#1b1914" stroke="#d4af6a" stroke-opacity=".4"/>
+              <rect x="128" y="48" width="58" height="42" rx="6" fill="#1b1914" stroke="#d4af6a" stroke-opacity=".4"/>
+              <rect x="204" y="48" width="58" height="42" rx="6" fill="#1b1914" stroke="#d4af6a" stroke-opacity=".4"/>
+              <rect x="280" y="48" width="58" height="42" rx="6" fill="url(#l1g)" opacity=".85"/>
+              <path d="M70 64c0-2 2-4 4-4h8v-3a4 4 0 0 1 8 0v3h8c2 0 4 2 4 4v14H70z" fill="#d4af6a" opacity=".7" transform="translate(-4 -16) scale(.8)"/>
+              <rect x="56" y="110" width="50" height="50" rx="8" fill="#22201b"/>
+              <rect x="120" y="110" width="50" height="50" rx="8" fill="#22201b"/>
+              <rect x="184" y="110" width="50" height="50" rx="8" fill="#22201b"/>
+              <rect x="248" y="110" width="50" height="50" rx="8" fill="#22201b"/>
+              <rect x="312" y="110" width="40" height="50" rx="8" fill="#22201b"/>
+              <circle cx="81" cy="132" r="10" fill="#d4af6a" opacity=".5"/>
+              <circle cx="145" cy="132" r="10" fill="#d4af6a" opacity=".5"/>
+              <circle cx="209" cy="132" r="10" fill="#d4af6a" opacity=".5"/>
+              <circle cx="273" cy="132" r="10" fill="#d4af6a" opacity=".5"/>
+              <rect x="56" y="196" width="104" height="10" rx="5" fill="#3a342a"/>
+              <rect x="176" y="196" width="48" height="10" rx="5" fill="#3a342a"/>
+              <rect x="250" y="192" width="94" height="18" rx="9" fill="url(#l1g)"/>
+            </svg>
+          </div>
+          <div class="tile-info"><h3>Sites para lojas</h3><p>Vitrine de produtos com carrinho e categorias.</p></div>
+        </article>
+
+        <article class="tile">
+          <div class="tile-art">
+            <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="r2bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1714"/><stop offset="1" stop-color="#0b0a09"/></linearGradient>
+                <radialGradient id="r2plate" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#3a3228"/><stop offset="1" stop-color="#15120e"/></radialGradient>
+                <linearGradient id="r2g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e2a9"/><stop offset="1" stop-color="#8a6a24"/></linearGradient>
+              </defs>
+              <rect width="400" height="250" fill="url(#r2bg)"/>
+              <circle cx="110" cy="130" r="76" fill="#0e0d0b" stroke="#d4af6a" stroke-opacity=".35"/>
+              <circle cx="110" cy="130" r="60" fill="url(#r2plate)"/>
+              <circle cx="104" cy="124" r="20" fill="#c9893a" opacity=".55"/>
+              <circle cx="122" cy="142" r="14" fill="#7d9a4a" opacity=".5"/>
+              <circle cx="96" cy="146" r="10" fill="#b5483a" opacity=".5"/>
+              <rect x="220" y="60" width="140" height="14" rx="4" fill="#2c2820"/>
+              <rect x="220" y="84" width="110" height="6" rx="3" fill="#4a4136"/>
+              <rect x="220" y="100" width="120" height="6" rx="3" fill="#4a4136"/>
+              <rect x="220" y="116" width="90" height="6" rx="3" fill="#4a4136"/>
+              <rect x="220" y="150" width="140" height="14" rx="4" fill="#2c2820"/>
+              <rect x="220" y="174" width="100" height="6" rx="3" fill="#4a4136"/>
+              <rect x="220" y="190" width="120" height="6" rx="3" fill="#4a4136"/>
+              <rect x="220" y="214" width="120" height="22" rx="11" fill="url(#r2g)"/>
+            </svg>
+          </div>
+          <div class="tile-info"><h3>Sites para restaurantes</h3><p>Cardápio digital, fotos dos pratos e reservas.</p></div>
+        </article>
+
+        <article class="tile">
+          <div class="tile-art">
+            <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="i3sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1a16"/><stop offset="1" stop-color="#070707"/></linearGradient>
+                <linearGradient id="i3win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e2a9" stop-opacity=".85"/><stop offset="1" stop-color="#8a6a24" stop-opacity=".6"/></linearGradient>
+              </defs>
+              <rect width="400" height="250" fill="url(#i3sky)"/>
+              <rect x="40" y="46" width="130" height="204" fill="#101010" stroke="#2a2822"/>
+              <rect x="180" y="80" width="90" height="170" fill="#0e0e0e" stroke="#2a2822"/>
+              <rect x="280" y="30" width="90" height="220" fill="#121212" stroke="#2a2822"/>
+              <g fill="url(#i3win)" opacity=".8">
+                <rect x="52" y="62" width="18" height="22"/><rect x="82" y="62" width="18" height="22"/><rect x="112" y="62" width="18" height="22"/><rect x="142" y="62" width="18" height="22"/>
+                <rect x="52" y="100" width="18" height="22"/><rect x="112" y="100" width="18" height="22"/><rect x="142" y="100" width="18" height="22"/>
+                <rect x="52" y="140" width="18" height="22"/><rect x="82" y="140" width="18" height="22"/><rect x="142" y="140" width="18" height="22"/>
+                <rect x="192" y="98" width="14" height="18"/><rect x="222" y="98" width="14" height="18"/><rect x="192" y="134" width="14" height="18"/><rect x="222" y="134" width="14" height="18"/>
+                <rect x="292" y="46" width="14" height="18"/><rect x="322" y="46" width="14" height="18"/><rect x="352" y="46" width="14" height="18"/>
+                <rect x="292" y="84" width="14" height="18" opacity=".4"/><rect x="322" y="84" width="14" height="18"/><rect x="352" y="84" width="14" height="18"/>
+              </g>
+              <rect x="0" y="222" width="400" height="28" fill="#050505"/>
+              <rect x="20" y="30" width="260" height="2" fill="#d4af6a" opacity=".5"/>
+            </svg>
+          </div>
+          <div class="tile-info"><h3>Sites institucionais</h3><p>Apresentação da empresa, equipe e valores.</p></div>
+        </article>
+
+        <article class="tile">
+          <div class="tile-art">
+            <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="p4bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#211e18"/><stop offset="1" stop-color="#0c0b09"/></linearGradient>
+                <linearGradient id="p4g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e2a9"/><stop offset="1" stop-color="#8a6a24"/></linearGradient>
+              </defs>
+              <rect width="400" height="250" fill="url(#p4bg)"/>
+              <rect x="70" y="50" width="220" height="140" rx="10" fill="#0f0e0c" stroke="#d4af6a" stroke-opacity=".35"/>
+              <rect x="82" y="62" width="196" height="116" rx="4" fill="#15140f"/>
+              <rect x="96" y="80" width="60" height="8" rx="4" fill="#4a4136"/>
+              <rect x="96" y="100" width="90" height="6" rx="3" fill="#33302a"/>
+              <rect x="96" y="114" width="72" height="6" rx="3" fill="#33302a"/>
+              <path d="M96 160 L130 132 L158 146 L196 110 L238 152" stroke="url(#p4g)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="238" cy="152" r="4" fill="#f3e2a9"/>
+              <rect x="40" y="194" width="320" height="10" rx="5" fill="#2b2822"/>
+              <rect x="30" y="206" width="340" height="6" rx="3" fill="#1b1914"/>
+              <rect x="300" y="72" width="60" height="62" rx="8" fill="#1b1914"/>
+              <circle cx="330" cy="92" r="11" fill="#d4af6a" opacity=".65"/>
+              <path d="M312 122c0-10 8-16 18-16s18 6 18 16z" fill="#d4af6a" opacity=".55"/>
+            </svg>
+          </div>
+          <div class="tile-info"><h3>Prestadores de serviços</h3><p>Lista de serviços, depoimentos reais e formulário.</p></div>
+        </article>
+
+        <article class="tile">
+          <div class="tile-art">
+            <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <radialGradient id="lp5" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#d4af6a" stop-opacity=".38"/><stop offset="1" stop-color="#0b0b0c" stop-opacity="0"/></radialGradient>
+                <linearGradient id="lp5g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3e2a9"/><stop offset="1" stop-color="#8a6a24"/></linearGradient>
+              </defs>
+              <rect width="400" height="250" fill="#0e0d0b"/>
+              <rect width="400" height="250" fill="url(#lp5)"/>
+              <rect x="120" y="58" width="160" height="10" rx="5" fill="#4a4136"/>
+              <rect x="150" y="78" width="100" height="26" rx="4" fill="#efe9dc" opacity=".85"/>
+              <rect x="130" y="112" width="140" height="6" rx="3" fill="#33302a"/>
+              <rect x="140" y="126" width="120" height="6" rx="3" fill="#33302a"/>
+              <rect x="150" y="158" width="100" height="32" rx="16" fill="url(#lp5g)"/>
+              <rect x="40" y="206" width="320" height="22" rx="6" fill="#171614" stroke="#d4af6a" stroke-opacity=".2"/>
+              <rect x="56" y="214" width="80" height="6" rx="3" fill="#3a342a"/>
+              <rect x="260" y="214" width="84" height="6" rx="3" fill="#3a342a"/>
+            </svg>
+          </div>
+          <div class="tile-info"><h3>Landing pages comerciais</h3><p>Uma oferta clara, com chamada direta para contato.</p></div>
+        </article>
+
+        <article class="tile">
+          <div class="tile-art">
+            <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="pr6bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22201b"/><stop offset="1" stop-color="#0b0b0a"/></linearGradient>
+                <linearGradient id="pr6g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e2a9"/><stop offset="1" stop-color="#8a6a24"/></linearGradient>
+              </defs>
+              <rect width="400" height="250" fill="url(#pr6bg)"/>
+              <circle cx="120" cy="108" r="40" fill="#2e2a22" stroke="#d4af6a" stroke-opacity=".5" stroke-width="2"/>
+              <circle cx="120" cy="100" r="14" fill="#8a7a5c"/>
+              <path d="M92 146c4-16 16-24 28-24s24 8 28 24z" fill="#8a7a5c"/>
+              <rect x="190" y="68" width="170" height="120" rx="12" fill="#121110" stroke="#d4af6a" stroke-opacity=".3"/>
+              <rect x="206" y="84" width="80" height="8" rx="4" fill="#4a4136"/>
+              <g fill="#22201b">
+                <rect x="206" y="104" width="26" height="22" rx="4"/><rect x="238" y="104" width="26" height="22" rx="4"/><rect x="270" y="104" width="26" height="22" rx="4"/><rect x="302" y="104" width="26" height="22" rx="4"/>
+                <rect x="206" y="132" width="26" height="22" rx="4"/><rect x="238" y="132" width="26" height="22" rx="4"/><rect x="270" y="132" width="26" height="22" rx="4"/><rect x="302" y="132" width="26" height="22" rx="4"/>
+              </g>
+              <rect x="238" y="132" width="26" height="22" rx="4" fill="url(#pr6g)"/>
+              <rect x="206" y="164" width="122" height="14" rx="7" fill="url(#pr6g)" opacity=".9"/>
+            </svg>
+          </div>
+          <div class="tile-info"><h3>Sites para profissionais</h3><p>Apresentação pessoal, atendimento e agendamento.</p></div>
+        </article>
+
+      </div>
+      <p class="gallery-note">As ilustrações acima são exemplos demonstrativos e não representam projetos realizados.</p>
+    </div>
+  </section>
+
+  <section class="block about" id="sobre">
+    <div class="wrap">
+      <div class="orn" aria-hidden="true"></div>
+      <h2>Seu negócio merece uma presença digital profissional.</h2>
+      <p>Nosso objetivo é ajudar empresas, empreendedores e profissionais a conquistarem seu espaço na internet por meio de sites modernos, funcionais e visualmente sofisticados.</p>
+    </div>
+  </section>
+
+  <section class="block" id="faq" style="padding-top:40px">
+    <div class="wrap">
+      <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto">
+        <h2>Perguntas frequentes</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Como funciona a contratação?</summary>
+          <p>Você escolhe um plano, preenche seus dados de contato e envia o pedido. Em seguida, conversamos pelo WhatsApp para alinhar detalhes e combinar o início do projeto.</p>
+        </details>
+        <details>
+          <summary>Como faço meu pedido?</summary>
+          <p>Clique em um dos planos ou em "Solicitar meu site", preencha seus dados e a descrição do projeto e clique em "Enviar pedido". Sua solicitação será aberta no WhatsApp já organizada.</p>
+        </details>
+        <details>
+          <summary>Quanto tempo demora para criar meu site?</summary>
+          <p>O prazo depende do plano e da complexidade do projeto. Informamos a previsão exata durante o atendimento, antes de iniciar o trabalho.</p>
+        </details>
+        <details>
+          <summary>Posso solicitar alterações?</summary>
+          <p>Sim. Você pode pedir ajustes de textos, imagens e layout durante o projeto e depois da entrega, conforme as condições combinadas no atendimento.</p>
+        </details>
+        <details>
+          <summary>Como funciona o plano gratuito?</summary>
+          <p>O plano Essencial oferece um site moderno e responsivo com a apresentação do seu negócio e informações comerciais. Não há cobrança para começar.</p>
+        </details>
+        <details>
+          <summary>Como será feita a entrega?</summary>
+          <p>Após a aprovação final, o site é publicado e entregue com o acesso e as orientações necessárias para você usar e acompanhar sua página.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contato" style="padding-top:20px">
+    <div class="wrap">
+      <div class="rule" style="margin-bottom:56px"></div>
+      <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto">
+        <h2>Solicite seu site agora</h2>
+        <p>Fale direto com a nossa equipe pelo WhatsApp.</p>
+      </div>
+      <div style="text-align:center">
+        <a class="btn btn-gold" href="https://wa.me/5599991115038" target="_blank" rel="noopener">Chamar no WhatsApp (99) 99111-5038</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#inicio" class="brand">Criação de <span>Sites</span></a>
+        <p>Sites modernos, rápidos e personalizados para fazer seu negócio crescer.</p>
+      </div>
+      <div>
+        <h4>Serviços</h4>
+        <ul>
+          <li><a href="#servicos">Sites institucionais</a></li>
+          <li><a href="#servicos">Lojas e restaurantes</a></li>
+          <li><a href="#servicos">Landing pages</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Planos</h4>
+        <ul>
+          <li><a href="#planos">Essencial</a></li>
+          <li><a href="#planos">Profissional</a></li>
+          <li><a href="#planos">Corporativo</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="https://wa.me/5599991115038" target="_blank" rel="noopener">WhatsApp: (99) 99111-5038</a></li>
+          <li><a href="#faq">Perguntas frequentes</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© Criação de Sites. Todos os direitos reservados.</span>
+      <span>Seu negócio online começa aqui.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5599991115038" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.8c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.9 2.3 1 2.5c.1.2 1.7 2.7 4.2 3.7 2.1.8 2.5.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.5-.3z"/></svg>
+</a>
+
+<!-- Janela de pedido: apenas dados de contato -->
+<div class="co" id="checkout" role="dialog" aria-modal="true" aria-labelledby="coTitle" hidden>
+  <div class="co-backdrop" data-close></div>
+  <div class="co-panel">
+    <div class="co-head">
+      <div>
+        <p class="co-kicker">Seu pedido</p>
+        <h2 id="coTitle">Solicitar meu site</h2>
+      </div>
+      <button class="co-x" type="button" data-close aria-label="Fechar">×</button>
+    </div>
+    <p class="co-intro">Preencha seus dados. Ao enviar, sua solicitação abre no nosso WhatsApp e entraremos em contato.</p>
+
+    <form id="orderForm" novalidate>
+      <div class="grid2">
+        <div class="field full">
+          <label for="plano">Plano escolhido</label>
+          <select id="plano" name="plano">
+            <option value="essencial">Essencial (grátis)</option>
+            <option value="profissional">Profissional (R$ 129,00)</option>
+            <option value="corporativo">Corporativo (R$ 399,00)</option>
+          </select>
+        </div>
+        <div class="field" data-field>
+          <label for="nome">Nome completo <span class="req">*</span></label>
+          <input id="nome" name="nome" type="text" autocomplete="name" required>
+          <span class="err">Informe seu nome completo.</span>
+        </div>
+        <div class="field" data-field>
+          <label for="empresa">Nome da empresa <span class="req">*</span></label>
+          <input id="empresa" name="empresa" type="text" autocomplete="organization" required>
+          <span class="err">Informe o nome da empresa ou marca.</span>
+        </div>
+        <div class="field" data-field>
+          <label for="whatsapp">WhatsApp <span class="req">*</span></label>
+          <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" required>
+          <span class="err">Informe um número com DDD.</span>
+        </div>
+        <div class="field" data-field>
+          <label for="email">E-mail <span class="req">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <span class="err">Informe um e-mail válido.</span>
+        </div>
+        <div class="field full" data-field>
+          <label for="tipo">Tipo de negócio <span class="req">*</span></label>
+          <select id="tipo" name="tipo" required>
+            <option value="">Selecione</option>
+            <option>Loja</option>
+            <option>Restaurante ou alimentação</option>
+            <option>Prestação de serviços</option>
+            <option>Empresa institucional</option>
+            <option>Profissional liberal</option>
+            <option>Outro</option>
+          </select>
+          <span class="err">Selecione o tipo de negócio.</span>
+        </div>
+        <div class="field full" data-field>
+          <label for="descricao">Como você deseja seu site? <span class="req">*</span></label>
+          <textarea id="descricao" name="descricao" placeholder="Ex.: cores escuras, galeria de fotos, botão de agendamento..." required></textarea>
+          <span class="err">Descreva como você imagina seu site.</span>
+        </div>
+        <div class="field full">
+          <label for="extra">Informações adicionais</label>
+          <textarea id="extra" name="extra" placeholder="Prazo desejado, referências de sites que você gosta, dúvidas..."></textarea>
+        </div>
+      </div>
+
+      <div class="co-foot">
+        <button type="submit" class="btn btn-gold btn-block">Enviar pedido</button>
+        <small>Você será direcionado ao WhatsApp para confirmar o envio.</small>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var WA_NUMBER = "5599991115038";
+  var PLANS = {
+    essencial:    "Essencial (grátis)",
+    profissional: "Profissional (R$ 129,00)",
+    corporativo:  "Corporativo (R$ 399,00)"
+  };
+
+  var header = document.getElementById("top");
+  var toggle = document.getElementById("toggle");
+  var menu = document.getElementById("menu");
+  var checkout = document.getElementById("checkout");
+  var form = document.getElementById("orderForm");
+  var planSelect = document.getElementById("plano");
+  var toastEl = document.getElementById("toast");
+  var lastTrigger = null;
+
+  function onScroll() { header.classList.toggle("scrolled", window.scrollY > 10); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  function setMenu(open) {
+    menu.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+  }
+  toggle.addEventListener("click", function () { setMenu(!menu.classList.contains("open")); });
+  menu.addEventListener("click", function (e) { if (e.target.tagName === "A") setMenu(false); });
+
+  function openCheckout(plan, trigger) {
+    lastTrigger = trigger || null;
+    if (plan && PLANS[plan]) planSelect.value = plan;
+    checkout.hidden = false;
+    document.body.classList.add("locked");
+    setMenu(false);
+    setTimeout(function () { form.elements.nome.focus(); }, 60);
+  }
+  function closeCheckout() {
+    checkout.hidden = true;
+    document.body.classList.remove("locked");
+    if (lastTrigger) lastTrigger.focus();
+  }
+  document.querySelectorAll("[data-plan]").forEach(function (btn) {
+    btn.addEventListener("click", function () { openCheckout(btn.getAttribute("data-plan"), btn); });
+  });
+  checkout.querySelectorAll("[data-close]").forEach(function (el) {
+    el.addEventListener("click", closeCheckout);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (checkout.hidden) return;
+    if (e.key === "Escape") closeCheckout();
+    if (e.key === "Tab") {
+      var els = Array.prototype.filter.call(checkout.querySelectorAll("input, select, textarea, button"), function (el) { return el.offsetParent !== null; });
+      if (!els.length) return;
+      var first = els[0], last = els[els.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }
+  function isPhone(v) { var d = v.replace(/\D/g, ""); return d.length >= 10 && d.length <= 11; }
+
+  var rules = {
+    nome: function (v) { return v.trim().length >= 3; },
+    empresa: function (v) { return v.trim().length >= 2; },
+    whatsapp: isPhone,
+    email: isEmail,
+    tipo: function (v) { return v !== ""; },
+    descricao: function (v) { return v.trim().length >= 10; }
+  };
+
+  function validateField(name) {
+    var input = form.elements[name];
+    var wrap = input.closest("[data-field]");
+    var ok = rules[name](input.value);
+    wrap.classList.toggle("invalid", !ok);
+    return ok;
+  }
+  Object.keys(rules).forEach(function (name) {
+    var input = form.elements[name];
+    input.addEventListener("blur", function () { if (input.value) validateField(name); });
+    input.addEventListener("input", function () {
+      if (input.closest("[data-field]").classList.contains("invalid")) validateField(name);
+    });
+  });
+
+  form.elements.whatsapp.addEventListener("input", function (e) {
+    var d = e.target.value.replace(/\D/g, "").slice(0, 11);
+    var out = d;
+    if (d.length > 2) out = "(" + d.slice(0, 2) + ") " + d.slice(2);
+    if (d.length > 7) out = "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7);
+    e.target.value = out;
+  });
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { toastEl.classList.remove("show"); }, 4500);
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var firstBad = null;
+    Object.keys(rules).forEach(function (n) {
+      var ok = validateField(n);
+      if (!ok && !firstBad) firstBad = n;
+    });
+    if (firstBad) {
+      form.elements[firstBad].focus();
+      showToast("Revise os campos destacados antes de enviar.");
+      return;
+    }
+    var v = function (n) { return form.elements[n].value.trim(); };
+    var lines = [
+      "*NOVO PEDIDO DE SITE*",
+      "",
+      "*Plano:* " + PLANS[planSelect.value],
+      "",
+      "*Dados de contato*",
+      "Nome: " + v("nome"),
+      "Empresa: " + v("empresa"),
+      "WhatsApp: " + v("whatsapp"),
+      "E-mail: " + v("email"),
+      "Tipo de negócio: " + v("tipo"),
+      "",
+      "*Como deseja o site*",
+      v("descricao"),
+      "",
+      "*Informações adicionais*",
+      v("extra") || "Não informado"
+    ];
+    var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+    window.open(url, "_blank", "noopener");
+    showToast("Pedido pronto! Confirme o envio no WhatsApp.");
+  });
+})();
+</script>
+</body>
+</html>
